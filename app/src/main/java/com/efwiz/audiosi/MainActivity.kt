@@ -186,8 +186,8 @@ fun Waveform(zoom: Float, start: Int, end: Int, duration: Int, modifier: Modifie
             val x = i * size.width / count
             val wave = kotlin.math.abs(kotlin.math.sin((i+seed)*.37) * kotlin.math.cos(i*.11)).toFloat()
             val h = (size.height*.08f + wave*size.height*.34f) * (1f + (zoom-1f)*.03f)
-            val t = if (duration > 0) i.toFloat()/count*duration else 0
-            val active = t >= start && t <= end && end > start
+            val t = if (duration > 0) i.toFloat() / count * duration.toFloat() else 0f
+            val active = t >= start.toFloat() && t <= end.toFloat() && end > start
             drawLine(if (active) selected else color, Offset(x,mid-h), Offset(x,mid+h), strokeWidth=2.2f, cap=StrokeCap.Round)
         }
         drawLine(color.copy(alpha=.35f), Offset(0f,mid), Offset(size.width,mid), 1f)
