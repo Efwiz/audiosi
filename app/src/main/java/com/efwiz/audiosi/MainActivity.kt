@@ -66,6 +66,7 @@ class EditorViewModel : ViewModel() {
         state = EditorState(title = name, uri = uri, durationMs = duration.coerceAtLeast(1),
             selectionEnd = duration, message = "Файл готов к редактированию")
     }
+    fun setMessage(value: String) { state = state.copy(message = value) }
     fun setZoom(value: Float) { state = state.copy(zoom = value.coerceIn(0.5f, 8f)) }
     fun setGain(value: Float) { state = state.copy(gain = value.coerceIn(0f, 2f)) }
     fun select(a: Int, b: Int) { state = state.copy(selectionStart = minOf(a,b), selectionEnd = maxOf(a,b)) }
@@ -111,8 +112,8 @@ fun EditorScreen(vm: EditorViewModel = androidx.lifecycle.viewmodel.compose.view
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(selected = true, onClick = {}, icon = { Icon(Icons.Default.GraphicEq, null) }, label = { Text("Монтаж") })
-                NavigationBarItem(selected = false, onClick = { vm.state = vm.state.copy(message = "Эффекты доступны после импорта WAV.") }, icon = { Icon(Icons.Default.Tune, null) }, label = { Text("Эффекты") })
-                NavigationBarItem(selected = false, onClick = { vm.state = vm.state.copy(message = "Экспорт подготовит обработанный PCM WAV.") }, icon = { Icon(Icons.Default.IosShare, null) }, label = { Text("Экспорт") })
+                NavigationBarItem(selected = false, onClick = { vm.setMessage("Эффекты: импортируй файл, чтобы открыть параметры обработки.") }, icon = { Icon(Icons.Default.Tune, null) }, label = { Text("Эффекты") })
+                NavigationBarItem(selected = false, onClick = { vm.setMessage("Экспорт: выбери исходный файл и формат.") }, icon = { Icon(Icons.Default.IosShare, null) }, label = { Text("Экспорт") })
             }
         }
     ) { padding ->
@@ -147,9 +148,9 @@ fun EditorScreen(vm: EditorViewModel = androidx.lifecycle.viewmodel.compose.view
             }
             Text("Быстрые инструменты", style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ToolChip("Обрезать", Icons.Default.ContentCut) { vm.state = vm.state.copy(message = "Выделение готово. Для точного монтажа импортируй PCM WAV.") }
-                ToolChip("Разрезать", Icons.Default.CallSplit) { vm.state = vm.state.copy(message = "Позиция разреза задаётся выделением на волне.") }
-                ToolChip("Нормализация", Icons.Default.Equalizer) { vm.state = vm.state.copy(message = "Нормализация будет применена при PCM WAV обработке.") }
+                ToolChip("Обрезать", Icons.Default.ContentCut) { vm.setMessage("Пока доступно выделение фрагмента и предпрослушивание исходника.") }
+                ToolChip("Разрезать", Icons.Default.CallSplit) { vm.setMessage("Маркер выделения задаёт предполагаемую точку разреза.") }
+                ToolChip("Нормализация", Icons.Default.Equalizer) { vm.setMessage("Пиковая нормализация пока не реализована.") }
             }
             Card(shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.padding(16.dp)) {
